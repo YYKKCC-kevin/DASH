@@ -1,0 +1,8 @@
+# Python 3.12
+numpy==2.0.2
+pandas==2.2.3
+scipy==1.15.2
+scikit-learn==1.6.1
+torch==2.6.0
+matplotlib==3.10.0
+SQLAlchemy==2.0.50    # only for experiments/tirzepatide/build_windows.py

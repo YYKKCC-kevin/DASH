@@ -1,0 +1,127 @@
+Comparators and run A; 935 decisions; 30 splits; step tables equal in 30/30
+
+AUX-IDR effective auxiliary weight (training split): median 0.782 [0.736, 0.818]
+
+=== unrestricted (primary) ===
+                          FQE-gbm V (SE)   rank      FQE-lin V (SE)   rank
+DASH-IDR                    0.599 (0.027)   1.90        0.666 (0.027)   2.50
+DWL-IDR                     0.599 (0.028)   2.10        0.660 (0.029)   2.50
+AUX-IDR                     0.530 (0.026)   6.03        0.519 (0.020)   6.03
+Grid-SOWL                   0.530 (0.026)   6.20        0.567 (0.017)   4.43
+Grid-SAL                    0.531 (0.026)   5.87        0.563 (0.018)   4.63
+Broadcast-Q                 0.557 (0.026)   4.27        0.580 (0.020)   4.00
+L-O                         0.526 (0.027)   5.50        0.463 (0.029)   6.27
+K-O                         0.548 (0.028)   4.13        0.504 (0.033)   5.63
+DWL (unweighted)            0.556 (0.026)    ref        0.563 (0.022)    ref
+BC                          0.511 (0.026)    ref        0.481 (0.022)    ref
+Paired DASH-IDR - X per split: median [Q1, Q3], mean, n+/30
+  DWL-IDR              gbm +0.001 [-0.005, +0.005], +0.001, 18/30 | lin +0.003 [-0.020, +0.031], +0.005, 17/30
+  AUX-IDR              gbm +0.072 [+0.028, +0.095], +0.070, 29/30 | lin +0.155 [+0.084, +0.223], +0.146, 26/30
+  Grid-SOWL            gbm +0.063 [+0.031, +0.101], +0.069, 29/30 | lin +0.119 [+0.004, +0.160], +0.099, 22/30
+  Grid-SAL             gbm +0.062 [+0.027, +0.094], +0.068, 29/30 | lin +0.122 [-0.024, +0.192], +0.103, 21/30
+  Broadcast-Q          gbm +0.034 [+0.015, +0.057], +0.042, 29/30 | lin +0.078 [+0.039, +0.116], +0.086, 25/30
+  L-O                  gbm +0.075 [+0.017, +0.109], +0.073, 25/30 | lin +0.187 [+0.098, +0.279], +0.203, 28/30
+  K-O                  gbm +0.019 [+0.003, +0.089], +0.051, 24/30 | lin +0.142 [+0.078, +0.215], +0.162, 26/30
+  DWL (unweighted)     gbm +0.022 [+0.010, +0.055], +0.043, 27/30 | lin +0.092 [+0.050, +0.167], +0.103, 24/30
+  BC                   gbm +0.092 [+0.042, +0.127], +0.088, 29/30 | lin +0.178 [+0.088, +0.273], +0.184, 28/30
+
+=== dose-support restriction c = 0.05 (secondary; modified policies; selection unchanged) ===
+                          FQE-gbm V (SE)   rank      FQE-lin V (SE)   rank
+DASH-IDR                    0.588 (0.027)   2.17        0.668 (0.023)   1.90
+DWL-IDR                     0.587 (0.027)   2.40        0.651 (0.026)   2.37
+AUX-IDR                     0.530 (0.026)   5.90        0.518 (0.020)   6.73
+Grid-SOWL                   0.529 (0.026)   6.40        0.567 (0.017)   4.97
+Grid-SAL                    0.528 (0.026)   6.10        0.564 (0.018)   5.20
+Broadcast-Q                 0.554 (0.026)   4.50        0.578 (0.020)   4.57
+L-O                         0.541 (0.027)   4.73        0.549 (0.023)   5.37
+K-O                         0.553 (0.028)   3.80        0.563 (0.029)   4.90
+DWL (unweighted)            0.555 (0.026)    ref        0.565 (0.022)    ref
+BC                          0.510 (0.026)    ref        0.479 (0.022)    ref
+Paired DASH-IDR - X per split: median [Q1, Q3], mean, n+/30
+  DWL-IDR              gbm +0.001 [-0.005, +0.006], +0.000, 16/30 | lin +0.005 [-0.004, +0.033], +0.017, 19/30
+  AUX-IDR              gbm +0.067 [+0.016, +0.079], +0.058, 28/30 | lin +0.148 [+0.105, +0.200], +0.150, 29/30
+  Grid-SOWL            gbm +0.056 [+0.026, +0.094], +0.058, 29/30 | lin +0.110 [+0.028, +0.149], +0.101, 27/30
+  Grid-SAL             gbm +0.047 [+0.025, +0.092], +0.059, 28/30 | lin +0.103 [+0.040, +0.155], +0.104, 26/30
+  Broadcast-Q          gbm +0.031 [+0.008, +0.052], +0.034, 27/30 | lin +0.087 [+0.051, +0.112], +0.090, 28/30
+  L-O                  gbm +0.043 [+0.007, +0.056], +0.046, 26/30 | lin +0.110 [+0.057, +0.164], +0.119, 28/30
+  K-O                  gbm +0.008 [-0.001, +0.050], +0.035, 21/30 | lin +0.069 [+0.038, +0.170], +0.105, 26/30
+  DWL (unweighted)     gbm +0.017 [+0.003, +0.043], +0.032, 23/30 | lin +0.097 [+0.042, +0.161], +0.104, 28/30
+  BC                   gbm +0.078 [+0.031, +0.107], +0.078, 29/30 | lin +0.187 [+0.118, +0.255], +0.189, 29/30
+Mass moved / fallback share on test (mean over splits):
+  DASH-IDR             mass moved 0.257, fallback 0.122
+  DWL-IDR              mass moved 0.230, fallback 0.101
+  AUX-IDR              mass moved 0.082, fallback 0.028
+  Grid-SOWL            mass moved 0.057, fallback 0.057
+  Grid-SAL             mass moved 0.051, fallback 0.051
+  Broadcast-Q          mass moved 0.075, fallback 0.024
+  L-O                  mass moved 0.411, fallback 0.283
+  K-O                  mass moved 0.426, fallback 0.266
+  DWL (unweighted)     mass moved 0.088, fallback 0.032
+  BC                   mass moved 0.045, fallback 0.045
+
+=== dose-support restriction c = 0.10 (secondary; modified policies; selection unchanged) ===
+                          FQE-gbm V (SE)   rank      FQE-lin V (SE)   rank
+DASH-IDR                    0.583 (0.027)   2.03        0.648 (0.022)   2.13
+DWL-IDR                     0.580 (0.027)   2.33        0.633 (0.023)   2.50
+AUX-IDR                     0.528 (0.027)   6.20        0.521 (0.021)   6.63
+Grid-SOWL                   0.528 (0.026)   6.33        0.561 (0.018)   4.90
+Grid-SAL                    0.529 (0.026)   6.07        0.559 (0.019)   5.27
+Broadcast-Q                 0.553 (0.026)   4.60        0.569 (0.020)   4.83
+L-O                         0.544 (0.026)   4.53        0.565 (0.021)   5.03
+K-O                         0.555 (0.027)   3.90        0.575 (0.025)   4.70
+DWL (unweighted)            0.554 (0.026)    ref        0.560 (0.022)    ref
+BC                          0.511 (0.026)    ref        0.477 (0.021)    ref
+Paired DASH-IDR - X per split: median [Q1, Q3], mean, n+/30
+  DWL-IDR              gbm +0.002 [-0.003, +0.009], +0.003, 18/30 | lin +0.003 [-0.005, +0.028], +0.015, 19/30
+  AUX-IDR              gbm +0.054 [+0.020, +0.078], +0.054, 28/30 | lin +0.126 [+0.101, +0.174], +0.127, 29/30
+  Grid-SOWL            gbm +0.054 [+0.023, +0.080], +0.055, 29/30 | lin +0.090 [+0.039, +0.141], +0.087, 25/30
+  Grid-SAL             gbm +0.045 [+0.023, +0.076], +0.054, 29/30 | lin +0.084 [+0.033, +0.158], +0.089, 26/30
+  Broadcast-Q          gbm +0.024 [+0.013, +0.044], +0.030, 29/30 | lin +0.076 [+0.053, +0.105], +0.079, 28/30
+  L-O                  gbm +0.025 [+0.007, +0.055], +0.038, 25/30 | lin +0.068 [+0.029, +0.126], +0.083, 25/30
+  K-O                  gbm +0.009 [-0.003, +0.051], +0.028, 21/30 | lin +0.053 [+0.020, +0.114], +0.073, 24/30
+  DWL (unweighted)     gbm +0.015 [-0.001, +0.035], +0.029, 21/30 | lin +0.082 [+0.039, +0.150], +0.088, 27/30
+  BC                   gbm +0.073 [+0.024, +0.105], +0.072, 29/30 | lin +0.158 [+0.106, +0.232], +0.171, 29/30
+Mass moved / fallback share on test (mean over splits):
+  DASH-IDR             mass moved 0.417, fallback 0.221
+  DWL-IDR              mass moved 0.389, fallback 0.190
+  AUX-IDR              mass moved 0.159, fallback 0.056
+  Grid-SOWL            mass moved 0.103, fallback 0.103
+  Grid-SAL             mass moved 0.100, fallback 0.100
+  Broadcast-Q          mass moved 0.150, fallback 0.051
+  L-O                  mass moved 0.526, fallback 0.380
+  K-O                  mass moved 0.544, fallback 0.369
+  DWL (unweighted)     mass moved 0.168, fallback 0.064
+  BC                   mass moved 0.087, fallback 0.087
+
+Selected settings (comparators):
+  AUX-IDR: {(0.6, 0): 5, (0.6, 2): 7, (1.2, 0): 1, (1.2, 2): 2, (2.4, 0): 7, (2.4, 2): 8}; grid position {0: 5, 1: 1, 2: 7, 3: 7, 4: 2, 5: 8} of 6
+  Grid-SOWL: {(0.5, 0): 6, (0.5, 2): 11, (1.0, 0): 2, (1.0, 2): 3, (2.0, 0): 4, (2.0, 2): 4}; grid position {0: 6, 1: 2, 2: 4, 3: 11, 4: 3, 5: 4} of 6
+  Grid-SAL: {(-1.0, 0): 5, (-1.0, 2): 2, (0.0, 0): 6, (0.0, 2): 5, (1.0, 0): 7, (1.0, 2): 5}; grid position {0: 5, 1: 6, 2: 7, 3: 2, 4: 5, 5: 5} of 6
+  Broadcast-Q: {0.1: 19, 1.0: 11}; grid position {1: 19, 2: 11} of 3
+  L-O: phi {0.1: 1, 0.15: 3, 0.25: 3, 0.3: 7, 0.35: 5, 0.4: 11} (edge .05/.4: 11/30); C {0.1: 12, 1.0: 9, 10.0: 5, 100.0: 4}
+  K-O: phi {0.15: 2, 0.25: 3, 0.3: 6, 0.35: 4, 0.4: 15} (edge .05/.4: 15/30); C {0.1: 8, 1.0: 5, 10.0: 8, 100.0: 7, 1000.0: 2}; gamma_c {0.5: 5, 1.0: 7, 2.0: 18}
+  BC: {'BC-gbm': 30}
+
+Search space and selection criterion (no equal-tuning claim):
+  DASH-IDR             224 candidates (14 phi x 8 lambda_dc_aux x 2 b), val FQE-gbm
+  DWL-IDR              224 candidates (14 phi x 8 lambda_win scale x 2 b), val FQE-gbm
+  AUX-IDR              6 candidates (phi_n .6/1.2/2.4 x b 0/2), val FQE-gbm
+  Grid-SOWL            6 candidates (tau_R .5/1/2 x b), val FQE-gbm
+  Grid-SAL             6 candidates (kappa -1/0/1 x b, tau_R from Grid-SOWL), val FQE-gbm
+  Broadcast-Q          3 candidates (lambda_support 0/.1/1), val FQE-gbm
+  L-O                  C by 5-fold V_eps CV on train, phi (8 values) by V_eps on val
+  K-O                  C and bandwidth (5 x 3) by 5-fold V_eps CV on train, phi (8 values) by V_eps on val
+  DWL (unweighted)     28 candidates (14 phi x 2 b), val FQE-gbm
+  BC                   BC-logit (4 C) and BC-gbm (6 settings), val log-loss; lower log-loss reported
+
+Rare-dose share (mean over test steps of sum_a pi_K 1{p_hat < c}), mean over splits; mean code:
+  DASH-IDR             c.05 0.257  c.10 0.417  mean code 2.08
+  DWL-IDR              c.05 0.230  c.10 0.389  mean code 1.95
+  AUX-IDR              c.05 0.082  c.10 0.159  mean code 1.29
+  Grid-SOWL            c.05 0.057  c.10 0.103  mean code 1.19
+  Grid-SAL             c.05 0.051  c.10 0.100  mean code 1.22
+  Broadcast-Q          c.05 0.075  c.10 0.150  mean code 1.61
+  L-O                  c.05 0.411  c.10 0.526  mean code 1.85
+  K-O                  c.05 0.426  c.10 0.544  mean code 2.24
+  DWL (unweighted)     c.05 0.088  c.10 0.168  mean code 1.53
+  BC                   c.05 0.045  c.10 0.087  mean code 1.41

@@ -1,0 +1,32 @@
+\begin{tabular}{lcc}
+\toprule
+Contrast & FQE-gbm: median [IQR], $n_+$ & FQE-lin: median [IQR], $n_+$\\
+\midrule
+\multicolumn{3}{l}{\emph{All dose levels}}\\
+Adding primary-oriented, standardized BMI & $-0.002$ [$-0.006$, $+0.006$], 14 & $+0.002$ [$-0.006$, $+0.013$], 18\\
+Adding the HbA1c-trained critic & $+0.001$ [$-0.006$, $+0.005$], 16 & $+0.001$ [$-0.023$, $+0.024$], 16\\
+Adding a BMI-trained critic & $+0.002$ [$-0.006$, $+0.009$], 17 & $-0.001$ [$-0.018$, $+0.014$], 14\\
+BMI and HbA1c-trained critic together & $+0.001$ [$-0.005$, $+0.005$], 18 & $+0.003$ [$-0.020$, $+0.031$], 17\\
+HbA1c- versus BMI-trained critic implementation & $0.000$ [$-0.008$, $+0.006$], 15 & $0.000$ [$-0.009$, $+0.007$], 15\\
+Window term versus original DWL-IDR & $+0.027$ [$+0.007$, $+0.049$], 26 & $+0.066$ [$+0.029$, $+0.194$], 25\\
+DASH-IDR versus original DWL-IDR & $+0.022$ [$+0.010$, $+0.055$], 27 & $+0.092$ [$+0.050$, $+0.167$], 24\\
+\midrule
+\multicolumn{3}{l}{\emph{Supported levels, $c=.05$}}\\
+Adding primary-oriented, standardized BMI & $+0.001$ [$-0.004$, $+0.007$], 16 & $+0.002$ [$-0.008$, $+0.015$], 16\\
+Adding the HbA1c-trained critic & $0.000$ [$-0.008$, $+0.006$], 15 & $+0.003$ [$-0.009$, $+0.024$], 19\\
+Adding a BMI-trained critic & $-0.002$ [$-0.006$, $+0.005$], 12 & $-0.001$ [$-0.011$, $+0.004$], 14\\
+BMI and HbA1c-trained critic together & $+0.001$ [$-0.005$, $+0.006$], 16 & $+0.005$ [$-0.004$, $+0.033$], 19\\
+HbA1c- versus BMI-trained critic implementation & $+0.001$ [$-0.002$, $+0.006$], 19 & $+0.002$ [$-0.009$, $+0.006$], 18\\
+Window term versus original DWL-IDR & $+0.011$ [$+0.003$, $+0.047$], 26 & $+0.067$ [$+0.033$, $+0.154$], 27\\
+DASH-IDR versus original DWL-IDR & $+0.017$ [$+0.003$, $+0.043$], 23 & $+0.097$ [$+0.042$, $+0.161$], 28\\
+\midrule
+\multicolumn{3}{l}{\emph{Supported levels, $c=.10$}}\\
+Adding primary-oriented, standardized BMI & $0.000$ [$-0.008$, $+0.008$], 15 & $+0.002$ [$-0.011$, $+0.016$], 19\\
+Adding the HbA1c-trained critic & $+0.005$ [$-0.002$, $+0.010$], 20 & $+0.004$ [$-0.005$, $+0.016$], 19\\
+Adding a BMI-trained critic & $-0.001$ [$-0.004$, $+0.006$], 14 & $+0.001$ [$-0.008$, $+0.006$], 17\\
+BMI and HbA1c-trained critic together & $+0.002$ [$-0.003$, $+0.009$], 18 & $+0.003$ [$-0.005$, $+0.028$], 19\\
+HbA1c- versus BMI-trained critic implementation & $+0.003$ [$-0.001$, $+0.007$], 22 & $+0.001$ [$-0.003$, $+0.015$], 19\\
+Window term versus original DWL-IDR & $+0.013$ [$+0.002$, $+0.034$], 23 & $+0.076$ [$+0.018$, $+0.129$], 26\\
+DASH-IDR versus original DWL-IDR & $+0.015$ [$-0.001$, $+0.035$], 21 & $+0.082$ [$+0.039$, $+0.150$], 27\\
+\bottomrule
+\end{tabular}

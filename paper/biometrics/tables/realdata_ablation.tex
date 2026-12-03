@@ -1,0 +1,28 @@
+\begin{tabular}{lccccc}
+\toprule
+ & \multicolumn{2}{c}{All dose levels} & \multicolumn{2}{c}{Supported levels, $c=.10$} & Rare-dose share\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-6}
+Variant & $\widehat V$ FQE-gbm (SD) & $\widehat V$ FQE-lin (SD) & $\widehat V$ FQE-gbm (SD) & $\widehat V$ FQE-lin (SD) & $c=.10$\\
+\midrule
+Window term alone (DWL-IDR) & 0.599 (0.152) & 0.660 (0.159) & 0.580 (0.149) & 0.633 (0.129) & 0.389\\
+Window term $+$ primary-oriented, standardized BMI, $\alpha_{\mathrm{sh}}=0$ & 0.598 (0.153) & 0.665 (0.169) & 0.580 (0.148) & 0.636 (0.128) & 0.392\\
+Window term $+$ BMI $+$ HbA1c-trained critic (DASH-IDR) & 0.599 (0.150) & 0.666 (0.150) & 0.583 (0.147) & 0.648 (0.122) & 0.417\\
+Window term $+$ BMI $+$ BMI-trained critic & 0.600 (0.151) & 0.667 (0.145) & 0.580 (0.148) & 0.637 (0.123) & 0.410\\
+\emph{DWL-IDR, original implementation} & 0.556 (0.145) & 0.563 (0.119) & 0.554 (0.143) & 0.560 (0.118) & 0.168\\
+\emph{Logged doses} & -- & -- & -- & -- & 0.205\\
+\midrule
+Contrast, all dose levels & \multicolumn{2}{c}{FQE-gbm: median [IQR], $n_+$} & \multicolumn{3}{c}{FQE-lin: median [IQR], $n_+$}\\
+\midrule
+Adding primary-oriented, standardized BMI & \multicolumn{2}{c}{$-0.002$ [$-0.006$, $+0.006$], 14} & \multicolumn{3}{c}{$+0.002$ [$-0.006$, $+0.013$], 18}\\
+Adding the HbA1c-trained critic & \multicolumn{2}{c}{$+0.001$ [$-0.006$, $+0.005$], 16} & \multicolumn{3}{c}{$+0.001$ [$-0.023$, $+0.024$], 16}\\
+BMI and critic together & \multicolumn{2}{c}{$+0.001$ [$-0.005$, $+0.005$], 18} & \multicolumn{3}{c}{$+0.003$ [$-0.020$, $+0.031$], 17}\\
+HbA1c- versus BMI-trained critic implementation & \multicolumn{2}{c}{$0.000$ [$-0.008$, $+0.006$], 15} & \multicolumn{3}{c}{$0.000$ [$-0.009$, $+0.007$], 15}\\
+\midrule
+Contrast, supported levels ($c=.10$) & \multicolumn{2}{c}{FQE-gbm: median [IQR], $n_+$} & \multicolumn{3}{c}{FQE-lin: median [IQR], $n_+$}\\
+\midrule
+Adding primary-oriented, standardized BMI & \multicolumn{2}{c}{$0.000$ [$-0.008$, $+0.008$], 15} & \multicolumn{3}{c}{$+0.002$ [$-0.011$, $+0.016$], 19}\\
+Adding the HbA1c-trained critic & \multicolumn{2}{c}{$+0.005$ [$-0.002$, $+0.010$], 20} & \multicolumn{3}{c}{$+0.004$ [$-0.005$, $+0.016$], 19}\\
+BMI and critic together & \multicolumn{2}{c}{$+0.002$ [$-0.003$, $+0.009$], 18} & \multicolumn{3}{c}{$+0.003$ [$-0.005$, $+0.028$], 19}\\
+HbA1c- versus BMI-trained critic implementation & \multicolumn{2}{c}{$+0.003$ [$-0.001$, $+0.007$], 22} & \multicolumn{3}{c}{$+0.001$ [$-0.003$, $+0.015$], 19}\\
+\bottomrule
+\end{tabular}

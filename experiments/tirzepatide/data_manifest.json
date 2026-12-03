@@ -1,0 +1,74 @@
+{
+ "note": "File names, SHA-256 hashes and column layout of the restricted analysis data.  The data are not distributed.",
+ "windows": {
+  "output": "data/real_data/real_data_reclean_20261110.pkl"
+ },
+ "aux_input": {
+  "input": "data/real_data/real_data_interp_r12_20261110.pkl",
+  "input_sha256": "a71ae15192cb29de3eba68906e9b4d896b95c70c835ccfc69ec3a3d92e336194",
+  "variants": {
+   "all": [
+    "reward_bmi"
+   ],
+   "best": [
+    "reward_bmi"
+   ]
+  }
+ },
+ "state22": {
+  "output": "data/real_data/real_data_interp_r17_20261111.pkl",
+  "output_sha256": "71aa9dd6f133e756b8a0f6f08ee0bd53ec0e0348252743021cfe26e2c136a919",
+  "state_layout": [
+   "gender",
+   "race",
+   "ethnicity",
+   "insulin",
+   "metformin",
+   "sulfonylurea",
+   "sglt2",
+   "other_glp1",
+   "missing_s4_bmi",
+   "missing_s5_weight",
+   "missing_s6_egfr",
+   "age",
+   "hr",
+   "sbp",
+   "dbp",
+   "s1_hba1c_t0",
+   "s2_prev_dose_mg",
+   "s3_exposure_index",
+   "s3_days_since_first",
+   "s4_bmi",
+   "s5_weight_kg",
+   "s6_egfr"
+  ],
+  "fill_cols": [
+   19,
+   20,
+   21
+  ],
+  "continuous_cols": [
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21
+  ],
+  "s2_mg": "2.5 x code; 0 = no earlier exposure"
+ },
+ "analysis": {
+  "output": "data/real_data/real_data_interp_r29_20261201.pkl",
+  "output_sha256": "fe0fe342cab616cde629a0d9e13867bdbd100b8ffaffde10b6f074c8d6a4ef47"
+ },
+ "s3": {
+  "output": "data/real_data/real_data_interp_r30_20261202.pkl",
+  "output_sha256": "015c546eb34dfe85985ef252c59f11f6ca8d25a778bd0adaa9672a08ebd30a33",
+  "windows": "data/real_data/s3_windows.json"
+ }
+}

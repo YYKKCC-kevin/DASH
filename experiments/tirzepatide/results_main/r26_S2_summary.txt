@@ -1,0 +1,49 @@
+Run S2; cohort F, mask fill; 30 splits: [40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69]
+
+Checks: C18 state max |diff| 2.0e-14 (asserted < 1e-9 in every split); S2 table = A table in 30/30
+Effective aux weight (training split): median 1.000 [1.000, 1.000]
+V4 eligible training windows: median 188 of 188 [175, 195]; decisions median 564
+
+Test V, mean (SE) over splits (unrestricted):
+                                         gbm               lin
+V2 window + BMI                  0.598 (0.028)       0.679 (0.029)
+V3 full DASH                     0.599 (0.027)       0.677 (0.026)
+V4 BMI-trained critic            0.600 (0.028)       0.670 (0.028)
+
+Paired differences (per split): median [Q1, Q3], mean, n+ / n (ties):
+V3 full DASH - V2 window + BMI (adding the HbA1c-trained critic) -> none
+    FQE-gbm: +0.001 [-0.005, +0.005], mean +0.001, 17/30 (0 ties)
+    FQE-lin: -0.004 [-0.014, +0.006], mean -0.002, 11/30 (0 ties)
+V4 BMI-trained critic - V2 window + BMI (adding a BMI-trained critic) -> none
+    FQE-gbm: +0.002 [-0.004, +0.009], mean +0.003, 19/30 (0 ties)
+    FQE-lin: -0.005 [-0.014, +0.006], mean -0.008, 11/30 (0 ties)
+V3 full DASH - V4 BMI-trained critic (HbA1c- vs BMI-trained critic) -> none
+    FQE-gbm: -0.001 [-0.010, +0.004], mean -0.002, 14/30 (0 ties)
+    FQE-lin: +0.001 [-0.008, +0.008], mean +0.006, 17/30 (0 ties)
+
+Run S2 - run A per learner (same split; 30 splits):
+  V2 window + BMI            gbm +0.000 [-0.005, +0.002] mean -0.001; lin +0.001 [-0.003, +0.017] mean +0.014
+  V3 full DASH               gbm -0.001 [-0.003, +0.003] mean -0.001; lin +0.000 [-0.008, +0.026] mean +0.011
+  V4 BMI-trained critic      gbm +0.000 [-0.007, +0.009] mean +0.000; lin -0.002 [-0.008, +0.007] mean +0.003
+
+Selected settings (V1 scale = lambda_win / .2; V2-V4 scale = lambda_dc_aux):
+  V2 window + BMI: phi {0.05: 2, 0.1: 2, 0.15: 2, 0.2: 7, 0.3: 7, 0.45: 6, 0.6: 3, 1.2: 1} (edge 2/30); scale {1.0: 5, 2.0: 2, 4.0: 2, 8.0: 5, 16.0: 4, 32.0: 4, 64.0: 3, 128.0: 5} (edge 10/30); b {0: 19, 2: 11}
+  V3 full DASH: phi {0.1: 5, 0.15: 5, 0.2: 2, 0.3: 4, 0.45: 8, 0.6: 1, 1.8: 2, 3.6: 2, 4.8: 1} (edge 1/30); scale {1.0: 3, 2.0: 4, 4.0: 5, 8.0: 6, 16.0: 2, 32.0: 3, 64.0: 4, 128.0: 3} (edge 6/30); b {0: 19, 2: 11}
+  V4 BMI-trained critic: phi {0.05: 2, 0.1: 1, 0.15: 2, 0.2: 6, 0.3: 6, 0.45: 8, 0.6: 3, 0.9: 1, 3.6: 1} (edge 2/30); scale {1.0: 3, 2.0: 3, 4.0: 4, 8.0: 7, 16.0: 3, 32.0: 2, 64.0: 3, 128.0: 5} (edge 8/30); b {0: 19, 2: 11}
+
+Rare-dose share: mean over test steps of sum_a pi_K(a|s) 1{p_hat(a|s) < c}; mean [min, max]
+  c = 0.05
+    V2 window + BMI            0.235 [0.110, 0.444]
+    V3 full DASH               0.246 [0.128, 0.465]
+    V4 BMI-trained critic      0.253 [0.116, 0.489]
+    ref: behaviour_policy      0.032 [0.027, 0.036]
+    ref: logged                0.125 [0.059, 0.205]
+  c = 0.10
+    V2 window + BMI            0.405 [0.172, 0.572]
+    V3 full DASH               0.407 [0.248, 0.571]
+    V4 BMI-trained critic      0.414 [0.179, 0.610]
+    ref: behaviour_policy      0.080 [0.066, 0.094]
+    ref: logged                0.205 [0.112, 0.311]
+
+Mean recommended code on test (0-5 = 2.5-15 mg): V2 window + BMI 2.01, V3 full DASH 2.05, V4 BMI-trained critic 2.04
+Orientation slope (observed decisions): sign + in 23/30 splits

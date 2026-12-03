@@ -1,0 +1,18 @@
+# patient-level data are never tracked
+data/*
+!data/README.md
+*.pkl
+*.bin
+*.parquet
+*.feather
+# run output
+experiments/simulation/runs/
+experiments/tirzepatide/runs_main/
+experiments/tirzepatide/runs_s3/
+__pycache__/
+*.pyc
+.DS_Store
+# drawn by build_simulation.py but not used in the paper
+paper/biometrics/assets/sim51_gap.*
+paper/biometrics/assets/sim51_main.*
+paper/biometrics/assets/sim51_values.*
