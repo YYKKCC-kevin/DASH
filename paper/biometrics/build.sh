@@ -10,5 +10,6 @@ $PY scripts/build_simulation_gaps.py
 $PY scripts/build_ablation.py
 $PY scripts/build_no_critic.py
 $PY scripts/build_critic.py
+$PY scripts/build_reconstruction.py
 $PY ../../experiments/simulation/plot_critic.py
 $PY scripts/build_realdata.py

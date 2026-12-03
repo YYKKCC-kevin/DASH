@@ -30,6 +30,9 @@ if [ "$stage" != 2 ]; then
   done; done; done; done
 fi
 if [ "$stage" != 1 ]; then
+  for st in Linear Nonlinear; do for N in 100 500 1000; do for c in aligned b1.2; do for s in $(seq 600 649); do
+    echo "$T $PY reconstruction.py $S --setting $st --N $N --seed $s --cond $c --out runs/reconstruction"
+  done; done; done; done
   for rho in 1 0.8 0.6 0.4 0.2; do for s in $(seq 0 49); do
     echo "$T $PY ablation_linear.py $S --setting Linear --rho $rho --seeds $s --ref-lin runs/main_linear --out runs/ablation_linear"
     echo "$T $PY ablation_nonlinear.py $S --setting Nonlinear --rho $rho --seeds $s --ref-nl runs/main_nonlinear --out runs/ablation_nonlinear"

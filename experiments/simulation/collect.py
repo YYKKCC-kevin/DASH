@@ -8,6 +8,7 @@ python collect.py --runs R --out E    other locations
   <out>/ablation_52/{seed_values,alpha}.csv         component ablation, N = 1000
   <out>/alpha0_53/seed_values.csv                   no-critic arm, N = 1000
   <out>/critic_54/seed_values.csv                   critic ablation (same as plot_critic.py --extract)
+  <out>/reconstruction/seed_values.csv              DASH-IDR (P) and its primary-reconstruction version (R)
 An empty rho marks the comparators and references, which do not depend on it."""
 import argparse
 import json
@@ -83,12 +84,23 @@ def critic(runs):
     return "\n".join(rows) + "\n"
 
 
+def reconstruction(runs):
+    rows = ["setting,cond,N,seed,arm,V"]
+    for st in SETS:
+        for c in ("aligned", "b1.2"):
+            for N in NS[:3]:
+                for s in range(600, 650):
+                    d = read(runs / "reconstruction" / f"{st}_{c}_N{N}_s{s}.json")
+                    rows += [f"{st},{c},{N},{s},{k},{d['res'][k]['V']!r}" for k in ("P", "R")]
+    return "\n".join(rows) + "\n"
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--runs", type=Path, default=HERE / "runs")
     ap.add_argument("--out", type=Path, default=HERE.parents[1] / "paper" / "biometrics" / "evidence")
     a = ap.parse_args()
-    for d in ("sim_51", "ablation_52", "alpha0_53", "critic_54"):
+    for d in ("sim_51", "ablation_52", "alpha0_53", "critic_54", "reconstruction"):
         (a.out / d).mkdir(parents=True, exist_ok=True)
     x = main_table(a.runs)
     x.sort_values(["setting", "method", "rho", "N", "seed"]).to_csv(a.out / "sim_51" / "seed_values.csv", index=False,
@@ -99,6 +111,8 @@ def main():
     no_critic(a.runs).to_csv(a.out / "alpha0_53" / "seed_values.csv", index=False)
     if (a.runs / "critic_ablation").is_dir():
         (a.out / "critic_54" / "seed_values.csv").write_text(critic(a.runs))
+    if (a.runs / "reconstruction").is_dir():
+        (a.out / "reconstruction" / "seed_values.csv").write_text(reconstruction(a.runs))
 
 
 if __name__ == "__main__":

@@ -38,9 +38,10 @@ This reads the stored results, refits nothing, and takes about a minute. `PYTHON
 | Figure 1(b) | `assets/sim51_fig1_gaps` | `scripts/build_simulation_gaps.py` |
 | Figure 2, Web Figure 4 | `assets/critic_54_diff`, `assets/critic_54_values` | `experiments/simulation/plot_critic.py` |
 | Web Table 10 | `tables/critic_54.tex` | `scripts/build_critic.py` |
+| Web Table 11 | `tables/sim_recon.tex` | `scripts/build_reconstruction.py` |
 | Web Figure 3, Web Table 8 | `assets/ablation_52`, `tables/ablation_52.tex` | `scripts/build_ablation.py` |
 | Web Table 9 | `tables/alpha0_53.tex` | `scripts/build_no_critic.py` |
-| Figure 3, Table 3, Web Figure 5, Web Tables 11 and 15–17 | `assets/realdata_*`, `tables/realdata_*.tex` | `scripts/build_realdata.py` |
+| Figure 3, Table 3, Web Figure 5, Web Tables 12 and 16–18 | `assets/realdata_*`, `tables/realdata_*.tex` | `scripts/build_realdata.py` |
 | Sensitivity analyses S1–S3 (Web Appendix Q.5) | `results_main/r26_S1_summary.txt`, `results_main/r26_S2_summary.txt`, `results_s3/r30_summary_S3b.txt` | `experiments/tirzepatide/summarize_main.py`, `summarize_s1_s2.py`, `summarize_s3.py` |
 
 ## Simulations
@@ -68,6 +69,7 @@ python main_linear.py --src ../../src/simulation --N 100 --seed 0 --rho 0.6 --ou
 | `ablation_linear.py`, `ablation_nonlinear.py` | component ablation at N = 1000 |
 | `ablation_no_critic.py` | arm without the critic at N = 1000 |
 | `critic_ablation.py` | shared-bias design with the primary-trained, auxiliary-trained and no critic |
+| `reconstruction.py` | version of DASH-IDR whose step weight uses the reconstructed primary step reward instead of the auxiliary reward; reads the output of `critic_ablation.py` |
 
 The stored results come from a Linux server. On another platform the simulated data are the same, but rounding differences grow during training, so a single replication can differ from the stored one, most visibly at N = 100 in the nonlinear setting. The CSV files in `evidence/` hold the values reported in the paper.
 
