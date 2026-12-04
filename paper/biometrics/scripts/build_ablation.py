@@ -35,10 +35,10 @@ P.to_csv(OUT / "paired.csv", index=False, float_format="%.6g")
 INK, MUTED = "#222222", "#6b6b6b"
 STY = {  # IDR family solid blues as in the main figures; variants dashed
     "DASH": dict(c="#0b3c8c", ls="-", m="o", lab="DASH-IDR"),
-    "AUX": dict(c="#2f7fd6", ls="-", m="s", lab="AUX-IDR (no shaping)"),
+    "AUX": dict(c="#2f7fd6", ls="-", m="s", lab="AUX-IDR"),
     "DWL": dict(c="#7db4ec", ls="-", m="^", lab="DWL-IDR"),
     "CRIT": dict(c="#3a8f3a", ls=(0, (4, 1.6)), m="D", lab="Critic only (no auxiliary reward)"),
-    "AUXQ": dict(c="#e08a00", ls=(0, (4, 1.6)), m="v", lab="Auxiliary critic (no primary anchoring)"),
+    "AUXQ": dict(c="#e08a00", ls=(0, (4, 1.6)), m="v", lab="Auxiliary critic"),
     "GRID": dict(c="#d1497a", ls=(0, (4, 1.6)), m="P", lab="Discretized dose"),
 }
 plt.rcParams.update({"font.size": 8, "axes.edgecolor": MUTED, "axes.labelcolor": INK, "xtick.color": MUTED,
@@ -76,7 +76,7 @@ fig.savefig(REV / "assets" / "ablation_52.png", dpi=200, bbox_inches="tight")
 plt.close(fig)
 
 # ------------------------------------------------------------------ table: mean (SE) and DASH - variant
-LAB = {"DASH": "DASH-IDR", "AUX": "AUX-IDR (no shaping)", "DWL": "DWL-IDR", "CRIT": "Critic only",
+LAB = {"DASH": "DASH-IDR", "AUX": "AUX-IDR", "DWL": "DWL-IDR", "CRIT": "Critic only",
        "AUXQ": "Auxiliary critic", "GRID": "Discretized dose"}
 lines = [r"\begin{tabular}{l" + "c" * len(RHOS) + "}", r"\toprule",
          "Learner & " + " & ".join(f"$\\rho={r:g}$" for r in RHOS) + r"\\"]

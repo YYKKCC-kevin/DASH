@@ -59,7 +59,7 @@ for j, (st, N) in enumerate(CELLS):
     ax.set_xticks(RHOS); ax.set_xticklabels([f"{r:g}" for r in RHOS]); ax.set_xlim(.14, 1.06)
     ax.grid(axis="y", color=GRID, lw=.6); ax.spines[["top", "right"]].set_visible(False)
     ax.set_title(f"{st}, $N$ = {N}", color=INK, fontsize=8.5, loc="left")
-    ax.set_xlabel("Overlap parameter $\\rho$")
+    ax.set_xlabel("Auxiliary usefulness $\\rho$")
     if j == 0:
         ax.set_ylabel("Paired difference")
 fig.tight_layout(rect=(0, 0, 1, .86))
