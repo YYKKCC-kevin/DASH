@@ -9,7 +9,7 @@ ethnicity.  dict_all is {person: [window, ...]} with windows in time order; each
     state         per exposure: gender, race, ethnicity, age, heart rate, systolic and diastolic pressure
     reward_*      per exposure, positive = improvement, NaN when no measurement is available
 The analysis data extend the state to the 22 columns listed in data_manifest.json and use the fixed-height, interpolated
-BMI reward; both follow the rules in Web Appendix Q."""
+BMI reward; both follow the rules in Web Appendix P."""
 import os
 import re
 

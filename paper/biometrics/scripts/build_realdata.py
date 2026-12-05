@@ -2,7 +2,9 @@
 """Tirzepatide tables and figures from the split-level fitted-Q values in experiments/tirzepatide/results_main.
 
 Tables report the mean over 30 partitions with the standard deviation over partitions; figure bars are one conditional
-Monte Carlo standard error (that standard deviation divided by sqrt(30)).  No model is refitted."""
+Monte Carlo standard error (that standard deviation divided by sqrt(30)).  No model is refitted.
+Figure 3 shows the paired component contrasts; the ablation tables give the probability moved by the support
+restriction next to the restricted values."""
 import csv
 import json
 from pathlib import Path
@@ -175,27 +177,32 @@ lines += [r"\bottomrule", r"\end{tabular}"]
 VAR = [("V1", r"Window term alone (DWL-IDR)"), ("V2", r"Window term $+$ primary-oriented, standardized BMI, $\alpha_{\mathrm{sh}}=0$"),
        ("DASH", r"Window term $+$ BMI $+$ HbA1c-trained critic (DASH-IDR)"),
        ("V4", r"Window term $+$ BMI $+$ BMI-trained critic")]
-CLAB = [(("V2", "V1"), "Adding primary-oriented, standardized BMI"), (("DASH", "V2"), "Adding the HbA1c-trained critic"),
-        (("DASH", "V1"), "BMI and critic together"), (("DASH", "V4"), "HbA1c- versus BMI-trained critic implementation")]
+CLAB = [(("DASH", "V1"), "BMI and critic together (DASH-IDR $-$ DWL-IDR)"),
+        (("V2", "V1"), "Adding primary-oriented, standardized BMI"), (("DASH", "V2"), "Adding the HbA1c-trained critic"),
+        (("DASH", "V4"), "HbA1c- versus BMI-trained critic implementation")]
+
+
+for m in ("V1", "V2", "DASH", "V4", "DWL"):
+    for c in CS:
+        assert abs(rare[m][c] - moved[m][c]) < 1e-9, (m, c)      # the restriction moves exactly the rare-dose probability
 
 
 def ablation_table(c, fname):
     cl = c[1:]                                                   # "0.10" -> ".10"
     lines = [r"\begin{tabular}{lccccc}", r"\toprule",
-             r" & \multicolumn{2}{c}{All dose levels} & \multicolumn{2}{c}{Supported levels, $c=" + cl + r"$} & "
-             r"Rare-dose share\\",
-             r"\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-6}",
-             r"Variant & $\widehat V$ FQE-gbm (SD) & $\widehat V$ FQE-lin (SD) & $\widehat V$ FQE-gbm (SD) & "
-             r"$\widehat V$ FQE-lin (SD) & $c=" + cl + r"$\\", r"\midrule"]
+             r" & \multicolumn{2}{c}{All dose levels} & \multicolumn{3}{c}{Supported levels, $c=" + cl + r"$}\\",
+             r"\cmidrule(lr){2-3}\cmidrule(lr){4-6}",
+             r"Variant & $\widehat V$ FQE-gbm (SD) & $\widehat V$ FQE-lin (SD) & Probability moved & $\widehat V$ FQE-gbm (SD) & "
+             r"$\widehat V$ FQE-lin (SD)\\", r"\midrule"]
     for m, lab in VAR + [("DWL", r"\emph{DWL-IDR, original implementation}")]:
         cells = [lab]
         for setting in ("unrestricted", c):
+            if setting == c:
+                cells.append(f"{100 * moved[m][c]:.0f}\\%")
             for kind in KINDS:
                 mu, sd = msd(m, kind, setting)
                 cells.append(f"{mu:.3f} ({sd:.3f})")
-        cells.append(f"{rare[m][c]:.3f}")
         lines.append(" & ".join(cells) + r"\\")
-    lines.append(r"\emph{Logged doses} & -- & -- & -- & -- & " + f"{ref_rare['logged'][c]:.3f}" + r"\\")
     for setting, head in (("unrestricted", "Contrast, all dose levels"),
                           (c, r"Contrast, supported levels ($c=" + cl + r"$)")):
         lines += [r"\midrule", f"{head} & \\multicolumn{{2}}{{c}}{{FQE-gbm: median [IQR], $n_+$}} & "
@@ -295,6 +302,37 @@ for r_, (setting, rlab) in enumerate(ROWS):
             ax.set_xlabel("Estimated HbA1c reduction per window\n(mean ± Monte Carlo SE over partitions)")
         ax.set_xlim(lo - .01, hi + .035)
 save(fig, "realdata_values")
+
+# main Figure 3: paired component contrasts, all dose levels (filled) and supported levels c = .10 (hollow)
+FLAB = [(("DASH", "V1"), "BMI term and critic together\n(DASH-IDR − DWL-IDR)"), (("V2", "V1"), "Adding the BMI term"),
+        (("DASH", "V2"), "Adding the HbA1c-trained critic"), (("DASH", "V4"), "HbA1c-trained −\nBMI-trained critic")]
+fig, axs = plt.subplots(1, 2, figsize=(9.6, 3.9), sharey=True)
+for ax, kind in zip(axs, KINDS):
+    for yi, ((a_, b_), _) in enumerate(FLAB[::-1]):
+        for setting, dy, filled in (("0.10", -.17, False), ("unrestricted", .17, True)):
+            p = paired(a_, b_, kind, setting)
+            ax.scatter(p["d"], np.full(n, yi + dy) + np.random.default_rng(yi).uniform(-.06, .06, n), s=8, color=LO,
+                       alpha=.45, linewidth=0)
+            ax.errorbar([p["med"]], [yi + dy], xerr=[[p["med"] - p["q1"]], [p["q3"] - p["med"]]], fmt="none",
+                        ecolor=HI, elinewidth=2 if filled else 1.3, capsize=0, zorder=3)
+            ax.scatter([p["med"]], [yi + dy], s=40 if filled else 30, zorder=4, linewidth=1.3,
+                       facecolor=HI if filled else "white", edgecolor="white" if filled else HI)
+            ax.text(1.0, yi + dy, f"{p['npos']}/{n}", transform=ax.get_yaxis_transform(), va="center", ha="left",
+                    fontsize=8, color=INK if filled else MUTED)
+    ax.axvline(0, color=MUTED, linewidth=1)
+    ax.set_yticks(range(len(FLAB)), [lab for _, lab in FLAB[::-1]])
+    ax.xaxis.set_major_locator(plt.MaxNLocator(5))
+    ax.set_title(EV[kind], loc="left", fontsize=10.5, color=INK)
+    ax.grid(axis="x", color=GRID, linewidth=.8); ax.set_axisbelow(True)
+h1 = axs[0].scatter([], [], s=40, facecolor=HI, edgecolor="white", label="all dose levels")
+h2 = axs[0].scatter([], [], s=30, facecolor="white", edgecolor=HI, linewidth=1.3,
+                    label="supported levels (estimated behavior probability ≥ .10)")
+fig.supxlabel("Paired difference in estimated HbA1c reduction per window (percentage points)", y=.09, fontsize=10, color=INK)
+fig.legend(handles=[h1, h2], loc="lower center", ncol=2, frameon=False, fontsize=9)
+fig.tight_layout(rect=(0, .1, .97, 1))
+fig.savefig(ROOT / "assets" / "realdata_contrasts.png", dpi=200)
+fig.savefig(ROOT / "assets" / "realdata_contrasts.pdf")
+plt.close(fig)
 
 # paired DASH-IDR - X: all dose levels (filled) and supported levels c = .10 (hollow)
 comps = COMPARATORS + REFKEYS

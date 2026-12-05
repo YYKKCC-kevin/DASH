@@ -9,6 +9,7 @@ python collect.py --runs R --out E    other locations
   <out>/alpha0_53/seed_values.csv                   no-critic arm, N = 1000
   <out>/critic_54/seed_values.csv                   critic ablation (same as plot_critic.py --extract)
   <out>/reconstruction/seed_values.csv              DASH-IDR (P) and its primary-reconstruction version (R)
+  <out>/second_run/seed_values.csv                 second run of the shared-bias design (second_run.py)
 An empty rho marks the comparators and references, which do not depend on it."""
 import argparse
 import json
@@ -95,12 +96,24 @@ def reconstruction(runs):
     return "\n".join(rows) + "\n"
 
 
+def second_run(runs):
+    rows = ["setting,delta_a,N,seed,arm,V"]
+    for st in SETS:
+        for N in NS[:3]:
+            for d in (0.7, 1.2):
+                for s in range(1000, 1050):
+                    r = read(runs / "second_run" / f"{st}_b{d:g}_N{N}_s{s}.json")["res"]
+                    rows += [f"{st},{d!r},{N},{s},{k},{r[k]['V']!r}"
+                             for k in ("P", "DWL", "A0", "R", "AUX", "Oracle", "Observed", "R_alpha0")]
+    return "\n".join(rows) + "\n"
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--runs", type=Path, default=HERE / "runs")
     ap.add_argument("--out", type=Path, default=HERE.parents[1] / "paper" / "biometrics" / "evidence")
     a = ap.parse_args()
-    for d in ("sim_51", "ablation_52", "alpha0_53", "critic_54", "reconstruction"):
+    for d in ("sim_51", "ablation_52", "alpha0_53", "critic_54", "reconstruction", "second_run"):
         (a.out / d).mkdir(parents=True, exist_ok=True)
     x = main_table(a.runs)
     x.sort_values(["setting", "method", "rho", "N", "seed"]).to_csv(a.out / "sim_51" / "seed_values.csv", index=False,
@@ -113,6 +126,8 @@ def main():
         (a.out / "critic_54" / "seed_values.csv").write_text(critic(a.runs))
     if (a.runs / "reconstruction").is_dir():
         (a.out / "reconstruction" / "seed_values.csv").write_text(reconstruction(a.runs))
+    if (a.runs / "second_run").is_dir():
+        (a.out / "second_run" / "seed_values.csv").write_text(second_run(a.runs))
 
 
 if __name__ == "__main__":

@@ -39,10 +39,11 @@ This reads the stored results, refits nothing, and takes about a minute. `PYTHON
 | Figure 2, Web Figure 4 | `assets/critic_54_diff`, `assets/critic_54_values` | `experiments/simulation/plot_critic.py` |
 | Web Table 10 | `tables/critic_54.tex` | `scripts/build_critic.py` |
 | Web Table 11 | `tables/sim_recon.tex` | `scripts/build_reconstruction.py` |
+| Web Tables 12 and 13 | `tables/sim_shift61.tex`, `tables/sim_shift61_more.tex` | `scripts/build_second_run.py` |
 | Web Figure 3, Web Table 8 | `assets/ablation_52`, `tables/ablation_52.tex` | `scripts/build_ablation.py` |
 | Web Table 9 | `tables/alpha0_53.tex` | `scripts/build_no_critic.py` |
-| Figure 3, Table 3, Web Figure 5, Web Tables 12 and 16–18 | `assets/realdata_*`, `tables/realdata_*.tex` | `scripts/build_realdata.py` |
-| Sensitivity analyses S1–S3 (Web Appendix Q.5) | `results_main/r26_S1_summary.txt`, `results_main/r26_S2_summary.txt`, `results_s3/r30_summary_S3b.txt` | `experiments/tirzepatide/summarize_main.py`, `summarize_s1_s2.py`, `summarize_s3.py` |
+| Figure 3, Table 3, Web Figures 5 and 6, Web Tables 17–20 | `assets/realdata_*`, `tables/realdata_*.tex` | `scripts/build_realdata.py` |
+| Sensitivity analyses S1–S3 (Web Appendix P.7) | `results_main/r26_S1_summary.txt`, `results_main/r26_S2_summary.txt`, `results_s3/r30_summary_S3b.txt` | `experiments/tirzepatide/summarize_main.py`, `summarize_s1_s2.py`, `summarize_s3.py` |
 
 ## Simulations
 
@@ -70,6 +71,7 @@ python main_linear.py --src ../../src/simulation --N 100 --seed 0 --rho 0.6 --ou
 | `ablation_no_critic.py` | arm without the critic at N = 1000 |
 | `critic_ablation.py` | shared-bias design with the primary-trained, auxiliary-trained and no critic |
 | `reconstruction.py` | version of DASH-IDR whose step weight uses the reconstructed primary step reward instead of the auxiliary reward; reads the output of `critic_ablation.py` |
+| `second_run.py` | second run of the shared-bias design with every setting fixed in advance: DWL-IDR, AUX-IDR, DASH-IDR, the no-critic and the primary-reconstruction versions, seeds 1000–1049, auxiliary shifts .7 and 1.2 |
 
 The stored results come from a Linux server. On another platform the simulated data are the same, but rounding differences grow during training, so a single replication can differ from the stored one, most visibly at N = 100 in the nonlinear setting. The CSV files in `evidence/` hold the values reported in the paper.
 
@@ -88,6 +90,11 @@ The stored results come from a Linux server. On another platform the simulated d
 
 In the result files, `V1` is DWL-IDR, `V2` adds the BMI term, `V3` is DASH-IDR, `V4` uses the BMI-trained critic, and `DWL` is the original, unweighted DWL-IDR.
 
+## Versions
+
+- **1.1.0** (2026-12-05), for the revised paper: the second run of the shared-bias design (`second_run.py`, Web Tables 12 and 13); Figure 3 now shows the paired component contrasts, and the component tables give the probability moved by the support restriction (`build_realdata.py`); table, figure and appendix numbers follow the revised paper. No stored result of 1.0.0 changed.
+- **1.0.0** (2026-12-04): first release.
+
 ## Citation
 
-Ye, K., Ye, H. and Qu, A. (2026). DASH-IDR: Software and replication materials, version 1.0.0.
+Ye, K., Ye, H. and Qu, A. (2026). DASH-IDR: Software and replication materials, version 1.1.0.

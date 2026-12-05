@@ -28,6 +28,9 @@ if [ "$stage" != 2 ]; then
   for st in Linear Nonlinear; do for N in 100 500 1000; do for c in aligned b1.2; do for s in $(seq 600 649); do
     echo "$T $PY critic_ablation.py $S --setting $st --N $N --seed $s --cond $c --out runs/critic_ablation"
   done; done; done; done
+  for st in Linear Nonlinear; do for N in 100 500 1000; do for d in 0.7 1.2; do for s in $(seq 1000 1049); do
+    echo "$T $PY second_run.py $S --setting $st --N $N --seed $s --delta $d --out runs/second_run"
+  done; done; done; done
 fi
 if [ "$stage" != 1 ]; then
   for st in Linear Nonlinear; do for N in 100 500 1000; do for c in aligned b1.2; do for s in $(seq 600 649); do
